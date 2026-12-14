@@ -1,0 +1,35 @@
+# .github/workflows/tests.yml
+# The pipeline (lesson 3). GitHub Actions reads this file and runs the
+# steps below on its own computer every time you save a change.
+
+name: Run tests
+
+# When to run: on every saved change (push) and every pull request.
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    # A fresh Linux computer that GitHub lends you for each run.
+    runs-on: ubuntu-latest
+
+    steps:
+      # Station 1: copy your code onto that computer.
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      # Station 2: install Python.
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Station 3: install the testing tool.
+      - name: Install pytest
+        run: pip install pytest
+
+      # Station 4: run every test. If one fails, the line stops here
+      # and GitHub shows a red X next to your change.
+      - name: Run the tests
+        run: pytest -v
